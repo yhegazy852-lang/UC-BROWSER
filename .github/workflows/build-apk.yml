@@ -36,7 +36,10 @@ jobs:
         run: npm install --legacy-peer-deps --no-audit --no-fund
 
       - name: Install compatible Worklets dependency
-        run: npx expo install react-native-worklets react-native-reanimated --fix
+        run: npm install react-native-worklets@~0.7.1 react-native-reanimated@~4.7.1 --legacy-peer-deps --no-audit --no-fund
+
+      - name: Align Expo dependencies
+        run: npx expo install --fix
 
       - name: Reinstall dependencies
         run: npm install --legacy-peer-deps --no-audit --no-fund
